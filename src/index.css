@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "./styles/design-system.css";
+@import "./styles/application-layout.css";
+@import "./styles/dashboard.css";
+@import "./styles/auth.css";
+@import "./styles/library.css";
+@import "./styles/olive-walnut-theme.css";
+@import "./styles/ai-chat.css";
+
+:root {
+  font-family: var(--font-body);
+  color: var(--color-espresso);
+  background: var(--color-deep-green);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  color: var(--color-cream);
+  background: var(--color-forest);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-muted-gold), transparent 25%);
+  outline-offset: 3px;
+}

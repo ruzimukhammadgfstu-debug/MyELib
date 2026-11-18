@@ -1,0 +1,516 @@
+:root {
+  --theme-background: #1b120e;
+  --theme-background-soft: #221712;
+  --theme-olive: #222d21;
+  --theme-olive-raised: #2a3629;
+  --theme-cream: #f5ebd6;
+  --theme-muted: #c1b6a4;
+  --theme-gold: #d4af37;
+  --theme-amber: #f0a13a;
+}
+
+body {
+  color: var(--theme-cream);
+  background:
+    radial-gradient(ellipse at 82% 0, rgb(212 175 55 / 7%), transparent 32%),
+    var(--theme-background);
+}
+
+.app-layout {
+  color: var(--theme-cream);
+  background: var(--theme-background);
+}
+
+.app-content {
+  color: var(--theme-cream);
+}
+
+.app-content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--theme-cream);
+}
+
+.app-content .elib-page {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgb(212 175 55 / 7%), transparent 30%),
+    var(--theme-background);
+}
+
+.app-content .elib-card {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: var(--theme-olive);
+  box-shadow: var(--shadow-card);
+}
+
+.app-content .elib-card-title {
+  color: var(--theme-cream);
+}
+
+.app-content .elib-card-caption,
+.app-content .elib-lede {
+  color: var(--theme-muted);
+}
+
+.app-sidebar {
+  border-color: rgb(212 175 55 / 17%);
+  background:
+    radial-gradient(ellipse at 4% 0, rgb(212 175 55 / 8%), transparent 38%),
+    var(--theme-olive);
+}
+
+.app-header {
+  border-color: var(--color-border);
+  background: rgb(27 18 14 / 94%);
+}
+
+.setup-card,
+.auth-card {
+  border-color: var(--color-border-strong);
+  background:
+    linear-gradient(145deg, rgb(245 235 214 / 4%), transparent 38%),
+    var(--theme-olive);
+}
+
+.app-breadcrumb strong,
+.app-welcome__title,
+.dashboard-intro__title,
+.dashboard-section-title,
+.dashboard-stat__value,
+.dashboard-streak strong,
+.dashboard-reading-book h3,
+.dashboard-recent-book h3,
+.dashboard-activity__summary strong,
+.dashboard-daily-plan h2,
+.dashboard-reading-summary > div strong,
+.achievement-card__content h3,
+.achievement-modal__summary strong,
+.library-page__title,
+.library-book-card__title,
+.book-detail__title-row h1,
+.book-detail__facts strong,
+.library-section-heading h2,
+.tracker-entry > h2,
+.shelf-editor h2,
+.profile-form h2,
+.settings-panel h2,
+.settings-security h2,
+.statistics-progress h2,
+.statistics-summary strong,
+.bookshelf-customizer__heading h2,
+.bookshelf-ornament-picker h3,
+.bookshelf-preview h2,
+.diary-quotes__heading h2 {
+  color: var(--theme-cream);
+}
+
+.app-welcome__description,
+.dashboard-intro__description,
+.dashboard-streak small,
+.dashboard-stat__label,
+.dashboard-reading-book p,
+.dashboard-recent-book p,
+.dashboard-activity__range,
+.dashboard-chart__labels,
+.dashboard-activity__summary,
+.dashboard-actions__label,
+.dashboard-achievements__count,
+.dashboard-achievements__hint,
+.dashboard-achievements__streak,
+.achievement-card__content p,
+.library-page__description,
+.library-book-card__info p,
+.library-book-card__pages,
+.book-detail__description,
+.book-detail__facts small,
+.book-detail__shelves small,
+.tracker-history__total,
+.tracker-record__info span,
+.tracker-record__info p,
+.shelf-list-item__info p,
+.shelf-list-item__info small,
+.settings-panel__content > p:not(.library-eyebrow),
+.settings-security p,
+.statistics-summary small,
+.statistics-progress > p:last-child,
+.bookshelf-footer,
+.bookshelf-customizer small,
+.bookshelf-preview__author,
+.diary-quotes__heading p:not(.library-eyebrow) {
+  color: var(--theme-muted);
+}
+
+.dashboard-streak,
+.achievement-card,
+.achievement-modal__summary,
+.dashboard-error,
+.library-book-card,
+.book-editor,
+.book-editor__preview,
+.tracker-entry,
+.shelf-editor,
+.profile-form,
+.settings-panel,
+.settings-security,
+.statistics-progress,
+.bookshelf-switcher,
+.bookshelf-preview,
+.bookshelf-theme-choice,
+.bookshelf-ornament-choice,
+.diary-quotes__editor,
+.diary-quote-entry {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background-color: var(--theme-olive);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-achievements {
+  border-color: var(--color-border);
+  background:
+    linear-gradient(110deg, rgb(212 175 55 / 7%), transparent 48%),
+    var(--theme-olive);
+}
+
+.live-reading-timer {
+  border-color: var(--color-border);
+  background:
+    radial-gradient(ellipse at 2% 0, rgb(212 175 55 / 8%), transparent 48%),
+    var(--theme-olive);
+}
+
+.book-detail {
+  border-color: var(--color-border);
+  background:
+    radial-gradient(ellipse at 16% 12%, rgb(212 175 55 / 7%), transparent 32%),
+    var(--theme-olive);
+}
+
+.bookshelf-customizer {
+  border-color: var(--color-border-strong);
+  background:
+    radial-gradient(ellipse at 4% 0, rgb(212 175 55 / 8%), transparent 42%),
+    var(--theme-olive);
+}
+
+.book-detail-modal {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background:
+    radial-gradient(ellipse at 18% 0, rgb(212 175 55 / 8%), transparent 48%),
+    var(--theme-olive);
+}
+
+.bookshelf-customizer-toggle,
+.bookshelf-switcher__item,
+.bookshelf-switcher__manage {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background: var(--theme-olive);
+}
+
+.bookshelf-customizer-toggle[aria-expanded="true"],
+.bookshelf-switcher__item[aria-pressed="true"] {
+  border-color: var(--theme-gold);
+  color: #21170d;
+  background: linear-gradient(135deg, #edc65d, var(--theme-amber));
+  box-shadow: 0 4px 11px rgb(212 175 55 / 18%);
+}
+
+.bookshelf-switcher__item[aria-pressed="true"] small {
+  color: #21170d;
+  background: rgb(33 23 13 / 14%);
+}
+
+.bookshelf-switcher__manage {
+  color: var(--theme-gold);
+  background: transparent;
+}
+
+.bookshelf-customizer__close,
+.bookshelf-preview__close {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: var(--theme-olive-raised);
+}
+
+.bookshelf-theme-choice {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: rgb(27 18 14 / 42%);
+}
+
+.bookshelf-theme-choice strong,
+.bookshelf-ornament-choice {
+  color: var(--theme-cream);
+}
+
+.bookshelf-theme-choice small,
+.bookshelf-ornament-picker p {
+  color: var(--theme-muted);
+}
+
+.bookshelf-ornament-picker {
+  border-color: var(--color-border);
+}
+
+.bookshelf-ornament-choice[aria-pressed="true"] {
+  border-color: rgb(212 175 55 / 45%);
+}
+
+.dashboard-streak__icon,
+.dashboard-achievements__seal,
+.achievement-card__icon,
+.live-reading-timer__icon,
+.shelf-editor__icon,
+.settings-panel__icon,
+.shelf-list-item__icon,
+.tracker-record__date {
+  color: var(--theme-gold);
+  background: rgb(212 175 55 / 10%);
+}
+
+.dashboard-achievement-chip,
+.achievement-card--earned {
+  border-color: rgb(212 175 55 / 32%);
+  color: var(--theme-cream);
+  background: rgb(212 175 55 / 8%);
+}
+
+.library-book-card {
+  background: rgb(34 45 33 / 76%);
+}
+
+.library-book-card:hover,
+.bookshelf-customizer-toggle:hover,
+.bookshelf-switcher__item:hover,
+.bookshelf-switcher__manage:hover,
+.bookshelf-theme-choice:hover,
+.bookshelf-ornament-choice:hover {
+  border-color: rgb(212 175 55 / 42%);
+  background-color: var(--theme-olive-raised);
+}
+
+.ui-button--primary,
+.library-primary-link,
+.bookshelf-preview__continue,
+.auth-submit {
+  border-color: var(--theme-gold);
+  color: #21170d;
+  background: linear-gradient(135deg, #edc65d, var(--theme-amber));
+  box-shadow: 0 6px 18px rgb(212 175 55 / 16%);
+}
+
+.ui-button--primary:hover:not(:disabled),
+.library-primary-link:hover,
+.bookshelf-preview__continue:hover,
+.auth-submit:hover:not(:disabled) {
+  color: #21170d;
+  background: linear-gradient(135deg, #f5d77d, #f3ad4c);
+}
+
+.ui-button--secondary,
+.ui-button--ghost,
+.dashboard-action-link,
+.bookshelf-preview__details {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background: transparent;
+}
+
+.ui-button--secondary:hover:not(:disabled),
+.ui-button--ghost:hover:not(:disabled),
+.dashboard-action-link:hover,
+.bookshelf-preview__details:hover {
+  border-color: var(--theme-gold);
+  color: var(--theme-gold);
+  background: rgb(212 175 55 / 8%);
+}
+
+.ui-field__label,
+.ui-progress__head,
+.book-editor__description,
+.book-editor__shelves legend,
+.book-detail-modal__action-link,
+.reader-pdf-navigation label {
+  color: var(--theme-cream);
+}
+
+.ui-field__control,
+.book-editor__description textarea,
+.reader-font-controls,
+.reader-font-controls button,
+.reader-pdf-navigation input[type="number"] {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background: var(--theme-background-soft);
+}
+
+.ui-field__control::placeholder,
+.ui-field__hint,
+.ui-field__error,
+.ui-modal__description,
+.ui-modal__body {
+  color: var(--theme-muted);
+}
+
+.ui-badge--neutral,
+.ui-badge--success,
+.ui-badge--gold {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: rgb(212 175 55 / 10%);
+}
+
+.ui-progress__track,
+.achievement-card__content .ui-progress__track {
+  background: rgb(245 235 214 / 14%);
+}
+
+.ui-progress__fill {
+  background: linear-gradient(90deg, var(--theme-gold), var(--theme-amber));
+}
+
+.ui-empty {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+}
+
+.ui-empty__title,
+.ui-modal__title {
+  color: var(--theme-cream);
+}
+
+.ui-empty__description {
+  color: var(--theme-muted);
+}
+
+.ui-empty__icon {
+  color: var(--theme-gold);
+  background: rgb(212 175 55 / 10%);
+}
+
+.ui-skeleton {
+  background: linear-gradient(
+    100deg,
+    #263126 20%,
+    #344132 40%,
+    #263126 60%
+  );
+}
+
+.ui-modal-layer {
+  background: rgb(10 7 5 / 72%);
+}
+
+.ui-modal {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background: var(--theme-olive);
+}
+
+.ui-modal__header,
+.ui-modal__footer {
+  border-color: var(--color-border);
+}
+
+.ui-modal__close,
+.app-header__menu,
+.reader-back,
+.reader-font-controls button {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: var(--theme-olive-raised);
+}
+
+.ui-modal__close:hover,
+.app-header__menu:hover,
+.reader-back:hover {
+  background: rgb(212 175 55 / 12%);
+}
+
+.app-signout-error,
+.library-form-error,
+.dashboard-error,
+.auth-error {
+  color: #ffc2a8;
+}
+
+.reader-page,
+.reader-page--dark {
+  border-color: var(--color-border-strong);
+  color: var(--theme-cream);
+  background: var(--theme-background-soft);
+}
+
+.reader-epub-shell,
+.reader-pdf-shell,
+.reader-page--dark .reader-epub-shell,
+.reader-page--dark .reader-pdf-shell,
+.reader-page-navigation,
+.reader-pdf-navigation {
+  border-color: var(--color-border);
+  color: var(--theme-cream);
+  background: var(--theme-olive);
+}
+
+.reader-page--dark .reader-toolbar,
+.reader-toolbar {
+  border-color: var(--color-border);
+}
+
+.reader-toolbar__book h1,
+.reader-page--dark .reader-toolbar__book h1,
+.reader-back,
+.reader-font-controls button,
+.reader-font-controls > span,
+.reader-pdf-navigation label,
+.reader-page__hint {
+  color: var(--theme-cream);
+}
+
+.reader-toolbar__book > div > span,
+.reader-page__hint,
+.reader-page-navigation > span {
+  color: var(--theme-muted);
+}
+
+body .elib-collection-wrapper {
+  color: var(--theme-cream);
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(212 175 55 / 5%), transparent 46%),
+    var(--theme-background);
+}
+
+body .elib-cabinet-frame {
+  border-color: var(--color-border-strong);
+  background: linear-gradient(155deg, #2a3629, #222d21 58%, #1b261d);
+}
+
+body .elib-detail-drawer,
+body .elib-catalog-card {
+  border-color: var(--color-border-strong);
+  background: linear-gradient(145deg, #2a3629, #222d21 72%, #1b261d);
+}
+
+.elib-detail-title,
+.elib-detail-description,
+.elib-detail-specs-grid,
+.elib-cabinet-title {
+  color: var(--theme-cream);
+}
+
+.app-loading {
+  color: var(--theme-cream);
+  background: var(--theme-background);
+}
+
+::selection {
+  color: var(--theme-background);
+  background: var(--theme-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf-room__light {
+    animation: none;
+  }
+}
