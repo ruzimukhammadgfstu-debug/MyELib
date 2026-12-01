@@ -8,12 +8,13 @@ import {
   Trophy,
 } from 'lucide-react'
 import { Button, Modal, ProgressBar } from '../ui'
-import type { ReadingBadge } from '../../types/dashboard'
+import type { ReadingActivityDay, ReadingBadge } from '../../types/dashboard'
 
 interface ReadingAchievementsProps {
   badges: ReadingBadge[]
   currentStreak: number
   longestStreak: number
+  readingActivity: ReadingActivityDay[]
 }
 
 const icons = {
@@ -27,6 +28,7 @@ function ReadingAchievements({
   badges,
   currentStreak,
   longestStreak,
+  readingActivity,
 }: ReadingAchievementsProps) {
   const [open, setOpen] = useState(false)
   const earnedCount = badges.filter((badge) => badge.earned).length
@@ -69,8 +71,44 @@ function ReadingAchievements({
         </div>
 
         <div className="dashboard-achievements__streak">
-          <span><Flame aria-hidden="true" size={14} /> Hozirgi izchillik: <strong>{currentStreak} kun</strong></span>
-          <span>Eng yaxshi: <strong>{longestStreak} kun</strong></span>
+          <span className="dashboard-achievements__streak-current">
+            <Flame aria-hidden="true" size={16} />
+            <span>Hozirgi izchillik</span>
+            <strong>{currentStreak} kun</strong>
+          </span>
+          <span className="dashboard-achievements__streak-best">
+            <Trophy aria-hidden="true" size={15} />
+            <span>Eng yaxshi</span>
+            <strong>{longestStreak} kun</strong>
+          </span>
+        </div>
+
+        <div
+          aria-label="So‘nggi yetti kunlik mutolaa faolligi"
+          className="dashboard-achievements__week"
+          role="group"
+        >
+          <span className="dashboard-achievements__week-title">SO‘NGGI 7 KUN</span>
+          <div className="dashboard-achievements__week-days">
+            {readingActivity.map(({ date, day, minutes }) => (
+              <span
+                aria-label={`${date}: ${minutes} daqiqa`}
+                className={`dashboard-achievements__week-day${minutes > 0 ? ' dashboard-achievements__week-day--active' : ''}`}
+                key={date}
+                role="img"
+                title={`${date}: ${minutes} daqiqa`}
+              >
+                <span aria-hidden="true">{day}</span>
+                <span
+                  aria-hidden="true"
+                  className="dashboard-achievements__week-mark"
+                  style={{
+                    '--activity-level': `${Math.max(16, Math.min(minutes / 60, 1) * 100)}%`,
+                  } as React.CSSProperties}
+                />
+              </span>
+            ))}
+          </div>
         </div>
 
         <Button onClick={() => setOpen(true)} size="small" variant="secondary">

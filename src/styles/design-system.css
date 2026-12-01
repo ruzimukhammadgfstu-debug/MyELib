@@ -1,11 +1,11 @@
 @theme {
-  --color-forest: #263426;
-  --color-deep-green: #1b120e;
-  --color-cream: #f5ebd6;
-  --color-walnut: #e0ad55;
-  --color-beige: #d4af37;
-  --color-muted-gold: #d4af37;
-  --color-espresso: #f5ebd6;
+  --color-forest: #222b22;
+  --color-deep-green: #14100c;
+  --color-cream: #f4efe6;
+  --color-walnut: #e5b95c;
+  --color-beige: #e5b95c;
+  --color-muted-gold: #e5b95c;
+  --color-espresso: #f4efe6;
   --color-neutral-gray: #b7ad9b;
   --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-body: "Segoe UI", Inter, Arial, sans-serif;
@@ -13,17 +13,17 @@
 
 :root {
   color-scheme: dark;
-  --color-forest: #263426;
-  --color-deep-green: #1b120e;
-  --color-cream: #f5ebd6;
-  --color-walnut: #e0ad55;
-  --color-beige: #d4af37;
-  --color-muted-gold: #d4af37;
-  --color-espresso: #f5ebd6;
+  --color-forest: #222b22;
+  --color-deep-green: #14100c;
+  --color-cream: #f4efe6;
+  --color-walnut: #e5b95c;
+  --color-beige: #e5b95c;
+  --color-muted-gold: #e5b95c;
+  --color-espresso: #f4efe6;
   --color-neutral-gray: #b7ad9b;
-  --color-paper: #2a3629;
-  --color-border: rgb(212 175 55 / 17%);
-  --color-border-strong: rgb(212 175 55 / 31%);
+  --color-paper: #222b22;
+  --color-border: rgb(229 185 92 / 17%);
+  --color-border-strong: rgb(229 185 92 / 31%);
   --shadow-card: 0 18px 44px rgb(0 0 0 / 24%);
   --shadow-modal: 0 30px 84px rgb(0 0 0 / 56%);
   --radius-card: 14px;
@@ -280,6 +280,39 @@
   animation: ui-spin 900ms linear infinite;
 }
 
+.ui-input-spinner {
+  animation: ui-spin 900ms linear infinite;
+  color: var(--color-muted-gold);
+}
+
+.isbn-lookup-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgb(212 175 55 / 25%);
+  border-radius: 8px;
+  background: rgb(212 175 55 / 8%);
+  font-size: 11px;
+  color: var(--color-forest);
+}
+
+.isbn-lookup-result__message {
+  margin: 0;
+}
+
+.isbn-lookup-result--not-found {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(165 80 64 / 30%);
+  border-radius: 8px;
+  background: rgb(165 80 64 / 8%);
+  font-size: 11px;
+  color: #a55040;
+}
+
 .ui-field {
   display: grid;
   gap: 7px;
@@ -336,6 +369,10 @@
   color: var(--color-neutral-gray);
   pointer-events: none;
   transform: translateY(-50%);
+}
+
+.ui-input-wrap .ui-field__control.ui-input--trailing {
+  padding-right: 40px;
 }
 
 .ui-field__hint,

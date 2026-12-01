@@ -13,14 +13,15 @@ import { LibraryContext } from './library-context'
 
 async function loadLibraryData(uid: string) {
   const service = await import('../services/libraryService')
-  const [books, shelves, sessions, profile, quotes] = await Promise.all([
+  const [books, shelves, sessions, profile, quotes, publicQuotes] = await Promise.all([
     service.listBooks(uid),
     service.listShelves(uid),
     service.listReadingSessions(uid),
     service.getReaderProfile(uid),
     service.listBookQuotes(uid),
+    service.listPublicBookQuotes(uid),
   ])
-  return { books, shelves, sessions, profile, quotes }
+  return { books, shelves, sessions, profile, quotes, publicQuotes }
 }
 
 async function mutateAndRefresh<T>(
@@ -59,6 +60,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
   const [shelves, setShelves] = useState<Shelf[]>([])
   const [sessions, setSessions] = useState<ReadingSession[]>([])
   const [quotes, setQuotes] = useState<BookQuote[]>([])
+  const [publicQuotes, setPublicQuotes] = useState<BookQuote[]>([])
   const [profile, setProfile] = useState<ReaderProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
@@ -69,6 +71,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       setShelves([])
       setSessions([])
       setQuotes([])
+      setPublicQuotes([])
       setProfile(null)
       setLoading(false)
       return
@@ -82,6 +85,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       setShelves(data.shelves)
       setSessions(data.sessions)
       setQuotes(data.quotes)
+      setPublicQuotes(data.publicQuotes)
       setProfile(data.profile)
     } catch (loadError) {
       const normalizedError =
@@ -104,6 +108,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
         setShelves([])
         setSessions([])
         setQuotes([])
+        setPublicQuotes([])
         setProfile(null)
         setLoading(false)
         return
@@ -118,6 +123,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
         setShelves(data.shelves)
         setSessions(data.sessions)
         setQuotes(data.quotes)
+        setPublicQuotes(data.publicQuotes)
         setProfile(data.profile)
       } catch (loadError) {
         if (!active) return
@@ -143,11 +149,20 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       cover?: File,
       attachment?: File,
       removeAttachment = false,
+      scanImages?: { front?: File; spine?: File; back?: File },
     ) => {
       if (!user) throw new Error('Kitobni saqlash uchun tizimga kiring.')
       const { saveBook: saveBookRecord } = await import('../services/libraryService')
       return mutateAndRefresh(
-        () => saveBookRecord(user.uid, book, cover, attachment, removeAttachment),
+        () =>
+          saveBookRecord(
+            user.uid,
+            book,
+            cover,
+            attachment,
+            removeAttachment,
+            scanImages,
+          ),
         refresh,
       )
     },
@@ -227,11 +242,53 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       if (!user) throw new Error('Iqtibosni saqlash uchun tizimga kiring.')
       const { saveBookQuote } = await import('../services/libraryService')
       return mutateAndRefresh(
-        () => saveBookQuote(user.uid, quote),
+        () =>
+          saveBookQuote(
+            user.uid,
+            quote,
+            user.displayName?.trim() || user.email?.split('@')[0] || 'Kitobxon',
+          ),
         refresh,
       )
     },
     [refresh, user],
+  )
+
+  const toggleQuoteReaction = useCallback(
+    async (quoteId: string) => {
+      if (!user) throw new Error('Reaksiya bildirish uchun tizimga kiring.')
+      const { togglePublicQuoteReaction } = await import('../services/libraryService')
+      const result = await togglePublicQuoteReaction(user.uid, quoteId)
+      setPublicQuotes((current) =>
+        current.map((quote) =>
+          quote.id === quoteId
+            ? { ...quote, likeCount: result.likeCount, likedByMe: result.liked }
+            : quote,
+        ),
+      )
+      return result
+    },
+    [user],
+  )
+
+  const listQuoteComments = useCallback(async (quoteId: string) => {
+    const { listPublicQuoteComments } = await import('../services/libraryService')
+    return listPublicQuoteComments(quoteId)
+  }, [])
+
+  const addQuoteComment = useCallback(
+    async (quoteId: string, text: string, parentId?: string) => {
+      if (!user) throw new Error('Izoh yozish uchun tizimga kiring.')
+      const { addPublicQuoteComment } = await import('../services/libraryService')
+      return addPublicQuoteComment(
+        user.uid,
+        user.displayName?.trim() || user.email?.split('@')[0] || 'Kitobxon',
+        quoteId,
+        text,
+        parentId,
+      )
+    },
+    [user],
   )
 
   const deleteQuote = useCallback(
@@ -252,6 +309,7 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       shelves,
       sessions,
       quotes,
+      publicQuotes,
       profile,
       loading,
       error,
@@ -263,11 +321,15 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       saveSession,
       saveQuote,
       deleteQuote,
+      toggleQuoteReaction,
+      listQuoteComments,
+      addQuoteComment,
       saveProfile,
     }),
     [
       books,
       quotes,
+      publicQuotes,
       deleteBook,
       deleteShelf,
       error,
@@ -278,6 +340,9 @@ export function LibraryProvider({ children }: LibraryProviderProps) {
       saveSession,
       saveQuote,
       deleteQuote,
+      toggleQuoteReaction,
+      listQuoteComments,
+      addQuoteComment,
       saveShelf,
       sessions,
       shelves,

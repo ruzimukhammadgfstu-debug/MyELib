@@ -1,18 +1,18 @@
 :root {
-  --theme-background: #1b120e;
-  --theme-background-soft: #221712;
-  --theme-olive: #222d21;
-  --theme-olive-raised: #2a3629;
-  --theme-cream: #f5ebd6;
-  --theme-muted: #c1b6a4;
-  --theme-gold: #d4af37;
-  --theme-amber: #f0a13a;
+  --theme-background: #14100c;
+  --theme-background-soft: #1b1712;
+  --theme-olive: #222b22;
+  --theme-olive-raised: #2b352b;
+  --theme-cream: #f4efe6;
+  --theme-muted: #c1b9ad;
+  --theme-gold: #e5b95c;
+  --theme-amber: #f0ca75;
 }
 
 body {
   color: var(--theme-cream);
   background:
-    radial-gradient(ellipse at 82% 0, rgb(212 175 55 / 7%), transparent 32%),
+    radial-gradient(ellipse at 82% 0, rgb(229 185 92 / 7%), transparent 32%),
     var(--theme-background);
 }
 
@@ -54,13 +54,13 @@ body {
 .app-sidebar {
   border-color: rgb(212 175 55 / 17%);
   background:
-    radial-gradient(ellipse at 4% 0, rgb(212 175 55 / 8%), transparent 38%),
+    radial-gradient(ellipse at 4% 0, rgb(229 185 92 / 8%), transparent 38%),
     var(--theme-olive);
 }
 
 .app-header {
   border-color: var(--color-border);
-  background: rgb(27 18 14 / 94%);
+  background: rgb(34 43 34 / 94%);
 }
 
 .setup-card,
@@ -96,8 +96,6 @@ body {
 .settings-security h2,
 .statistics-progress h2,
 .statistics-summary strong,
-.bookshelf-customizer__heading h2,
-.bookshelf-ornament-picker h3,
 .bookshelf-preview h2,
 .diary-quotes__heading h2 {
   color: var(--theme-cream);
@@ -133,7 +131,6 @@ body {
 .statistics-summary small,
 .statistics-progress > p:last-child,
 .bookshelf-footer,
-.bookshelf-customizer small,
 .bookshelf-preview__author,
 .diary-quotes__heading p:not(.library-eyebrow) {
   color: var(--theme-muted);
@@ -154,8 +151,6 @@ body {
 .statistics-progress,
 .bookshelf-switcher,
 .bookshelf-preview,
-.bookshelf-theme-choice,
-.bookshelf-ornament-choice,
 .diary-quotes__editor,
 .diary-quote-entry {
   border-color: var(--color-border);
@@ -185,13 +180,6 @@ body {
     var(--theme-olive);
 }
 
-.bookshelf-customizer {
-  border-color: var(--color-border-strong);
-  background:
-    radial-gradient(ellipse at 4% 0, rgb(212 175 55 / 8%), transparent 42%),
-    var(--theme-olive);
-}
-
 .book-detail-modal {
   border-color: var(--color-border-strong);
   color: var(--theme-cream);
@@ -200,7 +188,6 @@ body {
     var(--theme-olive);
 }
 
-.bookshelf-customizer-toggle,
 .bookshelf-switcher__item,
 .bookshelf-switcher__manage {
   border-color: var(--color-border-strong);
@@ -208,7 +195,6 @@ body {
   background: var(--theme-olive);
 }
 
-.bookshelf-customizer-toggle[aria-expanded="true"],
 .bookshelf-switcher__item[aria-pressed="true"] {
   border-color: var(--theme-gold);
   color: #21170d;
@@ -226,35 +212,10 @@ body {
   background: transparent;
 }
 
-.bookshelf-customizer__close,
 .bookshelf-preview__close {
   border-color: var(--color-border);
   color: var(--theme-cream);
   background: var(--theme-olive-raised);
-}
-
-.bookshelf-theme-choice {
-  border-color: var(--color-border);
-  color: var(--theme-cream);
-  background: rgb(27 18 14 / 42%);
-}
-
-.bookshelf-theme-choice strong,
-.bookshelf-ornament-choice {
-  color: var(--theme-cream);
-}
-
-.bookshelf-theme-choice small,
-.bookshelf-ornament-picker p {
-  color: var(--theme-muted);
-}
-
-.bookshelf-ornament-picker {
-  border-color: var(--color-border);
-}
-
-.bookshelf-ornament-choice[aria-pressed="true"] {
-  border-color: rgb(212 175 55 / 45%);
 }
 
 .dashboard-streak__icon,
@@ -281,11 +242,8 @@ body {
 }
 
 .library-book-card:hover,
-.bookshelf-customizer-toggle:hover,
 .bookshelf-switcher__item:hover,
-.bookshelf-switcher__manage:hover,
-.bookshelf-theme-choice:hover,
-.bookshelf-ornament-choice:hover {
+.bookshelf-switcher__manage:hover {
   border-color: rgb(212 175 55 / 42%);
   background-color: var(--theme-olive-raised);
 }
@@ -510,7 +468,641 @@ body .elib-catalog-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bookshelf-room__light {
-    animation: none;
+}
+/* Asosiy ish maydoni va kartochkalar o'rtasida yumshoqroq kontrast */
+.app-content .elib-page {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(212 175 55 / 8%), transparent 38%),
+    linear-gradient(180deg, #1f1712 0%, #191410 100%);
+}
+
+/* Kartochkalar ko'proq "havo" va aniqlikka ega bo'lsin */
+.app-content .elib-card,
+.dashboard-achievements,
+.live-reading-timer,
+.dashboard-streak,
+.achievement-card,
+.library-book-card {
+  border-color: rgb(245 235 214 / 12%);
+}
+
+.library-book-card {
+  background: var(--theme-olive-raised);
+}
+
+/* Kichik yordamchi matnlar va izchillik ko'rsatkichlari o'qilishi uchun */
+.dashboard-streak small,
+.dashboard-streak span,
+.dashboard-achievements__hint,
+.dashboard-achievements__streak,
+.dashboard-activity__range,
+.dashboard-chart__labels {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+/* Yordamchi matnlar (masalan, sessiya tagidagi izoh) juda xira bo'lmasin */
+.live-reading-timer p,
+.dashboard-daily-plan p {
+  color: var(--theme-muted);
+}
+
+.quote-journal-drawer {
+  --quote-surface: #263322;
+  --quote-olive: #1f2a1c;
+  --quote-walnut: #1c140e;
+  --quote-cream: #f5ebd6;
+  --quote-gold: #d4af37;
+  --quote-muted: #c1b6a4;
+  border-color: rgb(212 175 55 / 34%);
+  color: var(--quote-cream);
+  background:
+    radial-gradient(ellipse at 92% 0, rgb(212 175 55 / 8%), transparent 34%),
+    var(--quote-walnut);
+  box-shadow: -22px 0 62px rgb(0 0 0 / 48%);
+}
+
+.quote-journal-drawer__layer {
+  background: rgb(10 7 5 / 76%);
+}
+
+.quote-journal-drawer__header {
+  border-color: rgb(212 175 55 / 22%);
+  color: var(--quote-cream);
+  background: rgb(31 42 28 / 97%);
+}
+
+.quote-journal-drawer__header h2,
+.quote-journal-drawer__close {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer__close {
+  border-color: rgb(212 175 55 / 35%);
+  background: #263322;
+}
+
+.quote-journal-drawer__close:hover {
+  border-color: var(--quote-gold);
+  color: var(--quote-gold);
+  background: #303d2b;
+}
+
+.quote-journal-drawer__body {
+  scrollbar-color: rgb(212 175 55 / 42%) #1c140e;
+}
+
+.quote-journal-drawer .diary-quotes__heading h2,
+.quote-journal-drawer .diary-quotes__collection h3,
+.quote-journal-drawer .public-quotes h3 {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .diary-quotes__heading p:not(.library-eyebrow),
+.quote-journal-drawer .diary-quotes__editor .book-editor__description small {
+  color: var(--quote-muted);
+}
+
+.quote-journal-drawer .library-eyebrow {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .diary-quotes__editor {
+  padding: 17px;
+  border: 1px solid rgb(212 175 55 / 20%);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, rgb(245 235 214 / 3%), transparent 44%),
+    var(--quote-surface);
+  box-shadow: 0 14px 32px rgb(0 0 0 / 19%);
+}
+
+.quote-journal-drawer .book-editor__description,
+.quote-journal-drawer .ui-field__label,
+.quote-journal-drawer .diary-quotes__favorite {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .diary-quotes__book-fields > .book-editor__description input,
+.quote-journal-drawer .diary-quotes__editor .book-editor__description textarea,
+.quote-journal-drawer .diary-quotes__editor .ui-field__control,
+.quote-journal-drawer .public-quote__comment-form textarea {
+  border-color: rgb(212 175 55 / 30%);
+  color: var(--quote-cream);
+  background: var(--quote-olive);
+  color-scheme: dark;
+}
+
+.quote-journal-drawer .diary-quotes__book-fields > .book-editor__description input::placeholder,
+.quote-journal-drawer .diary-quotes__editor textarea::placeholder,
+.quote-journal-drawer .diary-quotes__editor input::placeholder,
+.quote-journal-drawer .public-quote__comment-form textarea::placeholder {
+  color: rgb(245 235 214 / 52%);
+}
+
+.quote-journal-drawer .diary-quotes__book-fields > .book-editor__description input:focus,
+.quote-journal-drawer .diary-quotes__editor .book-editor__description textarea:focus,
+.quote-journal-drawer .diary-quotes__editor .ui-field__control:focus,
+.quote-journal-drawer .public-quote__comment-form textarea:focus {
+  border-color: var(--quote-gold);
+  outline: 2px solid rgb(212 175 55 / 24%);
+  outline-offset: 1px;
+}
+
+.quote-journal-drawer .diary-quotes__mode button,
+.quote-journal-drawer .diary-quotes__privacy button {
+  border-color: rgb(212 175 55 / 28%);
+  color: var(--quote-cream);
+  background: #1f2a1c;
+}
+
+.quote-journal-drawer .diary-quotes__mode button:hover,
+.quote-journal-drawer .diary-quotes__privacy button:hover {
+  border-color: rgb(212 175 55 / 70%);
+  background: #303d2b;
+}
+
+.quote-journal-drawer .diary-quotes__mode button[aria-pressed="true"],
+.quote-journal-drawer .diary-quotes__privacy button[aria-pressed="true"] {
+  border-color: var(--quote-gold);
+  color: #1c140e;
+  background: linear-gradient(135deg, #edc65d, #d4af37);
+  box-shadow: 0 4px 13px rgb(212 175 55 / 14%);
+}
+
+.quote-journal-drawer .diary-quotes__mode button[aria-pressed="true"] svg,
+.quote-journal-drawer .diary-quotes__privacy button[aria-pressed="true"] svg {
+  color: #1c140e;
+}
+
+.quote-journal-drawer .diary-quotes__favorite input {
+  accent-color: var(--quote-gold);
+}
+
+.quote-journal-drawer .diary-quotes__collection,
+.quote-journal-drawer .public-quotes {
+  border-color: rgb(212 175 55 / 24%);
+}
+
+.quote-journal-drawer .diary-quotes__collection-heading h3,
+.quote-journal-drawer .public-quotes h3 {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .diary-quotes__collection h3 span,
+.quote-journal-drawer .public-quotes h3 span {
+  color: #1c140e;
+  background: var(--quote-gold);
+}
+
+.quote-journal-drawer .diary-quote-entry,
+.quote-journal-drawer .public-quote {
+  border-color: rgb(212 175 55 / 22%);
+  color: var(--quote-cream);
+  background:
+    linear-gradient(135deg, rgb(245 235 214 / 3%), transparent 65%),
+    #263322;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 16%);
+}
+
+.quote-journal-drawer .diary-quote-entry__select {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .diary-quote-entry__select > span,
+.quote-journal-drawer .diary-quote-entry__select small,
+.quote-journal-drawer .diary-quote-entry > p {
+  color: var(--quote-muted);
+}
+
+.quote-journal-drawer .diary-quote-entry__select:hover strong {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .quote-art.quote-art--parchment,
+.quote-journal-drawer .quote-art.quote-art--emerald {
+  border-color: rgb(212 175 55 / 45%);
+  color: var(--quote-cream);
+  background:
+    radial-gradient(ellipse at 94% 0, rgb(212 175 55 / 13%), transparent 46%),
+    linear-gradient(145deg, #263322, #1f2a1c 72%, #1c140e);
+  box-shadow: 0 18px 38px rgb(0 0 0 / 32%), inset 0 0 0 5px rgb(245 235 214 / 3%);
+}
+
+.quote-journal-drawer .quote-art.quote-art--amber {
+  border-color: rgb(212 175 55 / 52%);
+  color: var(--quote-cream);
+  background:
+    radial-gradient(ellipse at 94% 0, rgb(212 175 55 / 17%), transparent 46%),
+    linear-gradient(145deg, #392819, #1c140e 78%);
+  box-shadow: 0 18px 38px rgb(0 0 0 / 32%), inset 0 0 0 5px rgb(245 235 214 / 3%);
+}
+
+.quote-journal-drawer .quote-art.quote-art--midnight {
+  border-color: rgb(212 175 55 / 42%);
+  color: var(--quote-cream);
+  background:
+    radial-gradient(ellipse at 94% 0, rgb(212 175 55 / 11%), transparent 46%),
+    linear-gradient(145deg, #202a20, #141b13 78%);
+  box-shadow: 0 18px 38px rgb(0 0 0 / 32%), inset 0 0 0 5px rgb(245 235 214 / 3%);
+}
+
+.quote-journal-drawer .quote-art__ornament,
+.quote-journal-drawer .quote-art footer strong,
+.quote-journal-drawer .quote-journal > header svg {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .quote-art footer {
+  border-color: rgb(212 175 55 / 45%);
+}
+
+.quote-journal-drawer .quote-journal {
+  border-color: rgb(212 175 55 / 38%);
+  color: var(--quote-cream);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 32px,
+      rgb(212 175 55 / 7%) 33px,
+      transparent 34px
+    ),
+    linear-gradient(145deg, #263322, #1f2a1c 70%, #1c140e);
+  box-shadow: 0 16px 36px rgb(0 0 0 / 30%);
+}
+
+.quote-journal-drawer .quote-journal > header,
+.quote-journal-drawer .quote-journal > footer {
+  border-color: rgb(212 175 55 / 32%);
+  color: var(--quote-muted);
+}
+
+.quote-journal-drawer .quote-journal__book,
+.quote-journal-drawer .quote-journal blockquote,
+.quote-journal-drawer .quote-journal > footer p {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .quote-journal__book span {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .diary-quotes__placeholder {
+  border-color: rgb(212 175 55 / 34%);
+  color: var(--quote-muted);
+  background: rgb(38 51 34 / 72%);
+}
+
+.quote-journal-drawer .diary-quotes__placeholder span {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .public-quote > blockquote {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .public-quote__byline,
+.quote-journal-drawer .public-quote__footer > span,
+.quote-journal-drawer .public-quotes__empty,
+.quote-journal-drawer .public-quote__no-comments,
+.quote-journal-drawer .public-quote__comment-form > p {
+  color: var(--quote-muted);
+}
+
+.quote-journal-drawer .public-quote__footer {
+  border-color: rgb(212 175 55 / 22%);
+}
+
+.quote-journal-drawer .public-quote__action {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .public-quote__action:hover {
+  color: var(--quote-gold);
+  background: rgb(212 175 55 / 9%);
+}
+
+.quote-journal-drawer .public-quote__action[aria-pressed="true"] {
+  color: #f2a79a;
+  background: rgb(165 80 64 / 19%);
+}
+
+.quote-journal-drawer .public-quote__comment {
+  border-left-color: var(--quote-gold);
+  background: #1f2a1c;
+}
+
+.quote-journal-drawer .public-quote__comment--reply {
+  border-left-color: #9baa7b;
+}
+
+.quote-journal-drawer .public-quote__comment strong,
+.quote-journal-drawer .public-quote__comment p {
+  color: var(--quote-cream);
+}
+
+.quote-journal-drawer .public-quote__comment button,
+.quote-journal-drawer .public-quote__comment-form > p button {
+  color: var(--quote-gold);
+}
+
+.quote-journal-drawer .public-quotes__empty {
+  border-color: rgb(212 175 55 / 34%);
+  background: #263322;
+}
+
+.quote-journal-drawer .diary-quotes__actions .ui-button--secondary,
+.quote-journal-drawer .diary-quotes__share .ui-button--secondary,
+.quote-journal-drawer .diary-quote-entry .ui-button--ghost {
+  border-color: rgb(212 175 55 / 35%);
+  color: var(--quote-cream);
+  background: #1f2a1c;
+}
+
+.quote-journal-drawer .diary-quotes__actions .ui-button--secondary:hover,
+.quote-journal-drawer .diary-quotes__share .ui-button--secondary:hover,
+.quote-journal-drawer .diary-quote-entry .ui-button--ghost:hover {
+  border-color: var(--quote-gold);
+  color: var(--quote-gold);
+  background: #303d2b;
+}
+
+.quote-journal-drawer .library-form-error {
+  color: #ffc2a8;
+}
+
+.quote-journal-drawer .library-form-success {
+  color: #c8d79e;
+}
+
+@media (max-width: 560px) {
+  .quote-journal-drawer {
+    width: 100vw;
+  }
+
+  .quote-journal-drawer__header {
+    padding: 15px 17px;
+  }
+
+  .quote-journal-drawer__body {
+    padding: 16px 15px 26px;
+  }
+}
+
+.quote-journal-drawer .daily-quote {
+  display: grid;
+  gap: 12px;
+  padding: clamp(17px, 3vw, 23px);
+  border: 1px solid rgb(212 175 55 / 35%);
+  border-radius: 12px;
+  color: var(--quote-cream);
+  background:
+    radial-gradient(ellipse at 92% 0, rgb(212 175 55 / 13%), transparent 48%),
+    linear-gradient(145deg, #263322, #1f2a1c 76%, #1c140e);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 25%);
+}
+
+.daily-quote__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.daily-quote__header .library-eyebrow {
+  margin: 0 0 5px;
+}
+
+.daily-quote__header h3 {
+  margin: 0;
+  color: var(--quote-cream);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.daily-quote > blockquote {
+  margin: 0;
+  color: var(--quote-cream);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 25px);
+  font-style: italic;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.daily-quote__byline,
+.daily-quote__empty {
+  margin: 0;
+  color: var(--quote-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.daily-quote__edit {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border: 0;
+  color: var(--quote-gold);
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+}
+
+.daily-quote__edit:hover {
+  color: #f5d77d;
+}
+
+.diary-quotes__tag-editor {
+  display: grid;
+  gap: 8px;
+}
+
+.diary-quotes__tag-editor > .book-editor__description {
+  gap: 6px;
+}
+
+.diary-quotes__tag-editor input {
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 11px;
+  border: 1px solid rgb(212 175 55 / 30%);
+  border-radius: 8px;
+  color: var(--quote-cream);
+  background: var(--quote-olive);
+  font: inherit;
+  font-size: 11px;
+}
+
+.diary-quotes__tag-editor input::placeholder {
+  color: rgb(245 235 214 / 52%);
+}
+
+.diary-quotes__tag-editor input:focus {
+  border-color: var(--quote-gold);
+  outline: 2px solid rgb(212 175 55 / 24%);
+  outline-offset: 1px;
+}
+
+.diary-quotes__tag-editor small {
+  color: var(--quote-muted);
+  font-size: 9px;
+}
+
+.quote-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quote-tag {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid rgb(212 175 55 / 33%);
+  border-radius: 999px;
+  color: var(--quote-cream);
+  background: rgb(31 42 28 / 88%);
+  font: inherit;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+button.quote-tag {
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+button.quote-tag:hover,
+button.quote-tag[aria-pressed="true"] {
+  border-color: var(--quote-gold);
+  color: #1c140e;
+  background: var(--quote-gold);
+}
+
+.quote-tag-list--editor {
+  gap: 7px;
+}
+
+.quote-tag--suggestion {
+  border-style: dashed;
+  color: var(--quote-gold);
+  background: transparent;
+}
+
+.quote-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(120px, 155px) minmax(120px, 155px) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.quote-search {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid rgb(212 175 55 / 30%);
+  border-radius: 9px;
+  color: var(--quote-gold);
+  background: var(--quote-olive);
+}
+
+.quote-search:focus-within {
+  border-color: var(--quote-gold);
+  outline: 2px solid rgb(212 175 55 / 24%);
+  outline-offset: 1px;
+}
+
+.quote-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--quote-cream);
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+}
+
+.quote-search input::placeholder {
+  color: rgb(245 235 214 / 52%);
+}
+
+.quote-filter-empty {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  padding: 18px;
+  border: 1px dashed rgb(212 175 55 / 31%);
+  border-radius: 10px;
+  color: var(--quote-cream);
+  background: rgb(38 51 34 / 72%);
+}
+
+.quote-filter-empty h4,
+.quote-filter-empty p {
+  margin: 0;
+}
+
+.quote-filter-empty h4 {
+  color: var(--quote-cream);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.quote-filter-empty p {
+  color: var(--quote-muted);
+  font-size: 10px;
+}
+
+.quote-journal-drawer .diary-quote-entry > .quote-tag-list {
+  grid-column: 1 / -1;
+}
+
+.quote-journal-drawer .diary-quote-entry__select:focus-visible,
+.quote-journal-drawer .daily-quote__edit:focus-visible {
+  outline: 2px solid var(--quote-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .quote-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .daily-quote__header {
+    align-items: flex-start;
+  }
+
+  .daily-quote__header .ui-button {
+    max-width: 145px;
+    white-space: normal;
+  }
+
+  .quote-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-search {
+    grid-column: auto;
   }
 }

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   BarChart3,
   BookMarked,
+  BookHeart,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -11,27 +12,29 @@ import {
   LibraryBig,
   LogOut,
   Menu,
+  Search,
   Settings2,
-  Sparkles,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/auth-context'
+import QuoteJournalDrawer from '../components/library/QuoteJournalDrawer'
 
-interface NavigationItem {
+type NavigationItem = {
   label: string
-  path: string
   icon: LucideIcon
-  end?: boolean
-}
+} & (
+  | { path: string; end?: boolean; action?: never }
+  | { path?: never; action: 'quote-journal' }
+)
 
 const navigationItems: NavigationItem[] = [
   { label: 'Bosh sahifa', path: '/', icon: House, end: true },
   { label: 'Kitob javoni', path: '/javon', icon: LibraryBig },
   { label: 'Kutubxonam', path: '/katalog', icon: BookOpen },
   { label: 'O‘qish kundaligi', path: '/kundalik', icon: BookMarked },
-  { label: 'Suvenirlar', path: '/suvenirlar', icon: Sparkles },
+  { label: 'Iqtiboslar', action: 'quote-journal', icon: BookHeart },
   { label: 'Statistika', path: '/statistika', icon: BarChart3 },
   { label: 'Sozlamalar', path: '/sozlamalar', icon: Settings2 },
   { label: 'Profil', path: '/profil', icon: CircleUserRound },
@@ -41,15 +44,20 @@ function AppLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [signOutError, setSignOutError] = useState('')
+  const [quoteJournalOpen, setQuoteJournalOpen] = useState(false)
+  const [quickSearch, setQuickSearch] = useState('')
   const { user } = useAuth()
   const displayName = user?.displayName?.trim() || 'Kitobxon'
   const location = useLocation()
+  const navigate = useNavigate()
+  const closeQuoteJournal = useCallback(() => setQuoteJournalOpen(false), [])
   const currentPage =
-    navigationItems.find((item) =>
-      item.end
+    navigationItems.find((item) => {
+      if (item.action === 'quote-journal') return false
+      return item.end
         ? location.pathname === item.path
-        : location.pathname.startsWith(item.path),
-    )?.label ??
+        : location.pathname.startsWith(item.path)
+    })?.label ??
     (location.pathname === '/sevimlilar'
       ? 'Sevimlilar'
       : location.pathname === '/kitob-qoshish'
@@ -110,23 +118,50 @@ function AppLayout() {
 
         <div className="app-nav-label">KUTUBXONA</div>
         <nav className="app-nav">
-          {navigationItems.map(({ end, icon: Icon, label, path }) => (
-            <NavLink
-              aria-label={collapsed ? label : undefined}
-              className={({ isActive }) =>
-                `app-nav__link${isActive ? ' app-nav__link--active' : ''}`
-              }
-              end={end}
-              key={path}
-              onClick={() => setDrawerOpen(false)}
-              title={collapsed ? label : undefined}
-              to={path}
-            >
-              <Icon aria-hidden="true" className="app-nav__icon" size={18} />
-              <span className="app-nav__text">{label}</span>
-              <span aria-hidden="true" className="app-nav__active-mark" />
-            </NavLink>
-          ))}
+          {navigationItems.map((item) => {
+            const Icon = item.icon
+            if (item.action === 'quote-journal') {
+              return (
+                <button
+                  aria-controls="quote-journal-drawer"
+                  aria-expanded={quoteJournalOpen}
+                  aria-haspopup="dialog"
+                  aria-label={collapsed ? item.label : undefined}
+                  className={`app-nav__link app-nav__link--button${
+                    quoteJournalOpen ? ' app-nav__link--active' : ''
+                  }`}
+                  key={item.action}
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    setQuoteJournalOpen(true)
+                  }}
+                  title={collapsed ? item.label : undefined}
+                  type="button"
+                >
+                  <Icon aria-hidden="true" className="app-nav__icon" size={18} />
+                  <span className="app-nav__text">{item.label}</span>
+                  <span aria-hidden="true" className="app-nav__active-mark" />
+                </button>
+              )
+            }
+            return (
+              <NavLink
+                aria-label={collapsed ? item.label : undefined}
+                className={({ isActive }) =>
+                  `app-nav__link${isActive ? ' app-nav__link--active' : ''}`
+                }
+                end={item.end}
+                key={item.path}
+                onClick={() => setDrawerOpen(false)}
+                title={collapsed ? item.label : undefined}
+                to={item.path}
+              >
+                <Icon aria-hidden="true" className="app-nav__icon" size={18} />
+                <span className="app-nav__text">{item.label}</span>
+                <span aria-hidden="true" className="app-nav__active-mark" />
+              </NavLink>
+            )
+          })}
         </nav>
 
         <div className="app-sidebar__bottom">
@@ -211,11 +246,39 @@ function AppLayout() {
               <strong>{currentPage}</strong>
             </div>
           </div>
-          <div className="app-header__welcome">
-            <span className="app-header__greeting">Xush kelibsiz, {displayName}</span>
-            <span aria-hidden="true" className="app-header__ornament">
-              ✳
-            </span>
+          <div className="app-header__tools">
+            <form
+              className="app-header__search"
+              onSubmit={(event) => {
+                event.preventDefault()
+                const query = quickSearch.trim()
+                navigate(query ? `/katalog?search=${encodeURIComponent(query)}` : '/katalog')
+              }}
+              role="search"
+            >
+              <Search aria-hidden="true" size={16} />
+              <input
+                aria-label="Kitoblarni izlash"
+                onChange={(event) => setQuickSearch(event.target.value)}
+                placeholder="Kitob izlash…"
+                type="search"
+                value={quickSearch}
+              />
+              <button aria-label="Qidirish" type="submit">
+                <Search aria-hidden="true" size={15} />
+              </button>
+            </form>
+            <NavLink
+              aria-label={`Profil: ${displayName}`}
+              className="app-header__profile"
+              to="/profil"
+            >
+              {user?.photoURL ? (
+                <img alt="" src={user.photoURL} />
+              ) : (
+                <CircleUserRound aria-hidden="true" size={20} />
+              )}
+            </NavLink>
           </div>
         </header>
 
@@ -223,6 +286,10 @@ function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <QuoteJournalDrawer
+        onClose={closeQuoteJournal}
+        open={quoteJournalOpen}
+      />
     </div>
   )
 }

@@ -42,10 +42,8 @@ production build, or `npm.cmd run lint` to check the code with ESLint.
 
 ## Mutolaa vositalari
 
-- Kitob javonida alohida javonlar orasida almashing. To‘rtta CSS materialidan
-  birini tanlang, inline SVG yodgorliklarini bo‘sh joylarga qo‘ying va tanlangan
-  kitobning yon panelida mutolaani davom ettiring. Javon dizayni va bezaklari
-  foydalanuvchining joriy brauzeridagi localStorage’da saqlanadi; kitoblar va
+- Kitob javonida alohida javonlar orasida almashing, javonlarni boshqaring va
+  tanlangan kitobning yon panelida mutolaani davom ettiring. Kitoblar va
   javonlarning metama’lumotlari Firestore’da saqlanadi.
 - Kitobni tahrirlashda PDF (50 MB gacha) yoki EPUB (30 MB gacha) fayl biriktiring.
   Fayl IndexedDB’da foydalanuvchi va kitob bo‘yicha saqlanadi; Firebase Storage

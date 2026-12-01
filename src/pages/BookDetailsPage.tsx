@@ -10,6 +10,7 @@ import {
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import BookCover from '../components/dashboard/BookCover'
 import BookAIChatModal from '../components/library/BookAIChatModal'
+import BookImage from '../components/library/BookImage'
 import { Badge, Button, EmptyState, Input, ProgressBar } from '../components/ui'
 import { useAuth } from '../contexts/auth-context'
 import { useLibrary } from '../contexts/library-context'
@@ -95,11 +96,24 @@ function BookDetails({ book }: BookDetailsProps) {
         <div className="book-detail__cover">
           <BookCover book={book} size="large" />
           {book.coverUrl && (
-            <img
+            <BookImage
               alt={`${book.title} muqovasi`}
               className="book-detail__real-cover"
               src={book.coverUrl}
             />
+          )}
+          {(book.frontCoverUrl || book.spineCoverUrl || book.backCoverUrl) && (
+            <div className="book-detail__scan-gallery" aria-label="Skanerlangan kitob rasmlari">
+              {book.frontCoverUrl && (
+                <BookImage alt="Old muqova" src={book.frontCoverUrl} />
+              )}
+              {book.spineCoverUrl && (
+                <BookImage alt="Kitob umurtqasi" src={book.spineCoverUrl} />
+              )}
+              {book.backCoverUrl && (
+                <BookImage alt="Orqa muqova" src={book.backCoverUrl} />
+              )}
+            </div>
           )}
         </div>
         <div className="book-detail__content">

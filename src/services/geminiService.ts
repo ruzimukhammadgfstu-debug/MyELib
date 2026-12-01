@@ -23,9 +23,9 @@ interface GenerateBookChatReplyInput {
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY?.trim() ?? ''
 const GEMINI_MODELS = [
-  'gemini-3.8-flash',
-  'gemini-3.8-flash-lite',
-  'gemini-3.0-flash',
+  'gemini-3.8-flash',       // Primary: Gemini 3.8 Flash (released Sep 2026, generateContent)
+  'gemini-3.1-flash-lite',  // Fallback 1: Gemini 3.1 Flash-Lite (lightweight text generation)
+  'gemini-2.0-flash',       // Fallback 2: Gemini 2.0 Flash (stable, widely available)
 ] as const
 const RETRYABLE_STATUS_CODES = new Set([408, 425, 429, 500, 502, 503, 504])
 const RETRY_DELAY_MS = 1000

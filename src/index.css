@@ -54,3 +54,35 @@ button:disabled {
   outline: 3px solid color-mix(in srgb, var(--color-muted-gold), transparent 25%);
   outline-offset: 3px;
 }
+iframe#netlify-badge, a[href*="netlify.com/wt-tr"] {
+  display: none !important;
+  visibility: hidden !important;
+}
+iframe[src*="netlify"], div[style*="z-index: 2147483647"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Mayatnik tebranishi */
+@keyframes pendulumSwing {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+/* Daraxt barglarining shabadada mayin tebranishi */
+@keyframes leafBreeze {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  35% {
+    transform: rotate(2.4deg) translateX(1.5px);
+  }
+  70% {
+    transform: rotate(-1.8deg) translateX(-1px);
+  }
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Flame, Heart, LibraryBig, Plus, Quote } from 'lucide-react'
+import { ArrowRight, BookOpen, Heart, LibraryBig, Plus, Quote } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import BookCover from '../components/dashboard/BookCover'
 import DashboardPageSkeleton from '../components/dashboard/DashboardPageSkeleton'
@@ -45,36 +45,61 @@ function DashboardPage() {
     { label: 'O‘qilmagan', value: dashboard.stats.unreadBooks, icon: BookOpen },
     { label: 'Sevimlilar', value: dashboard.stats.favoriteBooks, icon: Heart },
   ]
-  const today = new Intl.DateTimeFormat('uz-UZ', {
-    day: 'numeric',
-    month: 'long',
-    weekday: 'long',
-    year: 'numeric',
-  }).format(new Date())
   const todayMinutes =
     dashboard.readingActivity.at(-1)?.minutes ?? 0
 
   return (
     <div className="dashboard">
-      <section aria-labelledby="dashboard-greeting" className="dashboard-intro">
-        <div>
-          <p className="dashboard-eyebrow">{today}</p>
-          <h1 className="dashboard-intro__title" id="dashboard-greeting">
-            Xush kelibsiz, <em>{dashboard.readerName}</em>
-          </h1>
-          <p className="dashboard-intro__description">
-            Bugun mutolaa uchun o‘zingizga bir oz vaqt ajrating.
-          </p>
+      <section aria-labelledby="continue-reading-title" className="dashboard-continue">
+        <div className="dashboard-section-heading">
+          <div>
+            <p className="dashboard-eyebrow">MUTOLAANI DAVOM ETTIRING</p>
+            <h1 className="dashboard-section-title" id="continue-reading-title">
+              Continue Reading
+            </h1>
+          </div>
+          <Link className="dashboard-text-link" to="/javon">
+            Kitob javoni <ArrowRight aria-hidden="true" size={14} />
+          </Link>
         </div>
-        <div className="dashboard-streak">
-          <span aria-hidden="true" className="dashboard-streak__icon">
-            <Flame size={17} />
-          </span>
-          <span>
-            <strong>{dashboard.readingStreak} kun</strong>
-            <small>uzluksiz mutolaa</small>
-          </span>
-        </div>
+
+        {dashboard.currentlyReading.length ? (
+          <article className="dashboard-continue__card">
+            <BookCover book={dashboard.currentlyReading[0]} size="large" />
+            <div className="dashboard-continue__details">
+              <span className="dashboard-continue__eyebrow">HOZIR MUTOLAADA</span>
+              <h2>{dashboard.currentlyReading[0].title}</h2>
+              <p>{dashboard.currentlyReading[0].author}</p>
+              <ProgressBar
+                className="dashboard-continue__progress"
+                label={`${dashboard.currentlyReading[0].currentPage} / ${dashboard.currentlyReading[0].totalPages} sahifa`}
+                value={dashboard.currentlyReading[0].progress}
+              />
+              <div className="dashboard-continue__readout">
+                <span>{dashboard.currentlyReading[0].currentPage} / {dashboard.currentlyReading[0].totalPages} sahifa</span>
+                <strong>{dashboard.currentlyReading[0].progress}%</strong>
+              </div>
+              <Link
+                className="dashboard-continue__button"
+                to={`/kitob/${dashboard.currentlyReading[0].id}/oqish`}
+              >
+                <BookOpen aria-hidden="true" size={16} />
+                Mutolaani davom ettirish
+                <ArrowRight aria-hidden="true" size={15} />
+              </Link>
+            </div>
+          </article>
+        ) : (
+          <EmptyState
+            action={
+              <Button onClick={() => navigate('/kitob-qoshish')} size="small">
+                <Plus aria-hidden="true" size={14} /> Kitob qo‘shish
+              </Button>
+            }
+            description="Mutolaa qilayotgan kitobingizni qo‘shsangiz, jarayon shu yerda ko‘rinadi."
+            title="Hozircha mutolaa yo‘q"
+          />
+        )}
       </section>
 
       <section aria-label="Kutubxona ko‘rsatkichlari" className="dashboard-stats">
@@ -93,6 +118,7 @@ function DashboardPage() {
         badges={dashboard.readingBadges}
         currentStreak={dashboard.readingStreak}
         longestStreak={dashboard.longestReadingStreak}
+        readingActivity={dashboard.readingActivity}
       />
 
       <section aria-label="Bugungi o‘qish rejasi" className="dashboard-daily-plan">
@@ -109,30 +135,26 @@ function DashboardPage() {
       </section>
       {user && <LiveReadingTimer key={user.uid} userId={user.uid} />}
 
-      <section aria-labelledby="reading-title" className="dashboard-reading">
-        <div className="dashboard-section-heading">
-          <div>
-            <p className="dashboard-eyebrow">DAVOM ETING</p>
-            <h2 className="dashboard-section-title" id="reading-title">
-              Hozir o‘qilayotgan
-            </h2>
+      {dashboard.currentlyReading.length > 1 && (
+        <section aria-labelledby="reading-title" className="dashboard-reading">
+          <div className="dashboard-section-heading">
+            <div>
+              <p className="dashboard-eyebrow">MUTOLAALAR RO‘YXATI</p>
+              <h2 className="dashboard-section-title" id="reading-title">
+                Boshqa davom etayotgan kitoblar
+              </h2>
+            </div>
+            <Link className="dashboard-text-link" to="/javon">
+              Kitob javoni <ArrowRight aria-hidden="true" size={14} />
+            </Link>
           </div>
-          <Link className="dashboard-text-link" to="/javon">
-            Kitob javoni <ArrowRight aria-hidden="true" size={14} />
-          </Link>
-        </div>
-
-        {dashboard.currentlyReading.length ? (
           <div className="dashboard-reading__books">
-            {dashboard.currentlyReading.map((book, index) => (
-              <article
-                className={`dashboard-reading-book${index === 0 ? ' dashboard-reading-book--featured' : ''}`}
-                key={book.id}
-              >
-                <BookCover book={book} size={index === 0 ? 'large' : 'small'} />
+            {dashboard.currentlyReading.slice(1).map((book) => (
+              <article className="dashboard-reading-book" key={book.id}>
+                <BookCover book={book} />
                 <div className="dashboard-reading-book__details">
                   <div className="dashboard-reading-book__meta">
-                    <span>{index === 0 ? 'ASOSIY MUTOLAA' : 'JARAYONDA'}</span>
+                    <span>JARAYONDA</span>
                     {book.favorite && (
                       <Heart
                         aria-label="Sevimli kitob"
@@ -157,18 +179,8 @@ function DashboardPage() {
               </article>
             ))}
           </div>
-        ) : (
-          <EmptyState
-            action={
-              <Button onClick={() => navigate('/kitob-qoshish')} size="small">
-                <Plus aria-hidden="true" size={14} /> Kitob qo‘shish
-              </Button>
-            }
-            description="Mutolaa qilayotgan kitobingizni qo‘shsangiz, jarayon shu yerda ko‘rinadi."
-            title="Hozircha mutolaa yo‘q"
-          />
-        )}
-      </section>
+        </section>
+      )}
 
       <div className="dashboard-lower">
         <ReadingActivity days={dashboard.readingActivity} />

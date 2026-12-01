@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BookOpenCheck, Clock3, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import DiaryQuoteCards from '../components/library/DiaryQuoteCards'
 import { Button, EmptyState, Input, Select } from '../components/ui'
 import { useLibrary } from '../contexts/library-context'
 
@@ -80,8 +79,6 @@ function ReadingTrackerPage() {
           </p>
         </div>
       </header>
-
-      <DiaryQuoteCards books={books} />
 
       <div className="tracker-layout">
         <section className="tracker-entry">

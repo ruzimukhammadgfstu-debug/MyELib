@@ -3,6 +3,7 @@ import type {
   Book,
   BookQuote,
   NewBook,
+  PublicQuoteComment,
   ReaderProfile,
   ReadingSession,
   Shelf,
@@ -13,6 +14,7 @@ export interface LibraryContextValue {
   shelves: Shelf[]
   sessions: ReadingSession[]
   quotes: BookQuote[]
+  publicQuotes: BookQuote[]
   profile: ReaderProfile | null
   loading: boolean
   error: Error | null
@@ -22,6 +24,7 @@ export interface LibraryContextValue {
     cover?: File,
     attachment?: File,
     removeAttachment?: boolean,
+    scanImages?: { front?: File; spine?: File; back?: File },
   ) => Promise<Book>
   deleteBook: (book: Book) => Promise<void>
   saveShelf: (shelf: Omit<Shelf, 'createdAt'> & { createdAt?: number }) => Promise<void>
@@ -36,6 +39,13 @@ export interface LibraryContextValue {
     },
   ) => Promise<BookQuote>
   deleteQuote: (quoteId: string) => Promise<void>
+  toggleQuoteReaction: (quoteId: string) => Promise<{ liked: boolean; likeCount: number }>
+  listQuoteComments: (quoteId: string) => Promise<PublicQuoteComment[]>
+  addQuoteComment: (
+    quoteId: string,
+    text: string,
+    parentId?: string,
+  ) => Promise<PublicQuoteComment>
   saveProfile: (profile: ReaderProfile) => Promise<void>
 }
 

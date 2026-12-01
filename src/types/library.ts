@@ -9,7 +9,11 @@ export interface Book {
   id: string
   title: string
   author: string
+  pages?: number
   totalPages: number
+  spineWidth?: number
+  spineHeight?: number
+  dimensionsOverridden?: boolean
   currentPage: number
   status: BookStatus
   favorite: boolean
@@ -17,6 +21,13 @@ export interface Book {
   isbn: string
   coverUrl: string
   coverPath: string
+  frontCoverUrl?: string
+  frontCoverPath?: string
+  spineCoverUrl?: string
+  spineCoverPath?: string
+  backCoverUrl?: string
+  backCoverPath?: string
+  publisher?: string
   coverTone: BookCoverTone
   shelfIds: string[]
   attachmentUrl: string
@@ -49,9 +60,29 @@ export interface ReadingSession {
 export interface BookQuote {
   id: string
   bookId: string
+  bookTitle?: string
+  bookAuthor?: string
   text: string
+  tags: string[]
   note: string
   favorite: boolean
+  createdAt: number
+  visibility?: 'private' | 'public'
+  pageNumber?: number
+  presentation?: 'card' | 'journal'
+  ownerId?: string
+  ownerName?: string
+  likeCount?: number
+  likedByMe?: boolean
+}
+
+export interface PublicQuoteComment {
+  id: string
+  quoteId: string
+  authorId: string
+  authorName: string
+  text: string
+  parentId?: string
   createdAt: number
 }
 

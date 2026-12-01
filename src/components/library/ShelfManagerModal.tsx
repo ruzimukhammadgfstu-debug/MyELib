@@ -161,7 +161,7 @@ function ShelfManagerModal({
               value={name}
             />
             <Input
-              hint="Javon oldidagi bezakli lavhada ko‘rinadi."
+              hint="Javon kartasida ko‘rinadigan matn."
               label="Lavha matni"
               onChange={(event) => setPlaque(event.target.value)}
               placeholder="TARIXIY ASARLAR"

@@ -7,6 +7,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hint?: string
   error?: string
   leadingIcon?: ReactNode
+  trailingIcon?: ReactNode
 }
 
 function Input({
@@ -16,6 +17,7 @@ function Input({
   id,
   label,
   leadingIcon,
+  trailingIcon,
   ...props
 }: InputProps) {
   const generatedId = useId()
@@ -29,28 +31,25 @@ function Input({
       <label className="ui-field__label" htmlFor={inputId}>
         {label}
       </label>
-      {leadingIcon ? (
-        <div className="ui-input-wrap">
+      <div className="ui-input-wrap" style={{ position: 'relative' }}>
+        {leadingIcon ? (
           <span aria-hidden="true" className="ui-input-icon">
             {leadingIcon}
           </span>
-          <input
-            aria-describedby={descriptionId}
-            aria-invalid={error ? true : undefined}
-            className={cn('ui-field__control', 'ui-input', className)}
-            id={inputId}
-            {...props}
-          />
-        </div>
-      ) : (
+        ) : null}
+        {trailingIcon ? (
+          <span aria-hidden="true" className="ui-input-icon" style={{ left: 'auto', right: '13px' }}>
+            {trailingIcon}
+          </span>
+        ) : null}
         <input
           aria-describedby={descriptionId}
           aria-invalid={error ? true : undefined}
-          className={cn('ui-field__control', className)}
+          className={cn('ui-field__control', className, leadingIcon ? 'ui-input' : undefined, trailingIcon ? 'ui-input--trailing' : undefined)}
           id={inputId}
           {...props}
         />
-      )}
+      </div>
       {error ? (
         <p className="ui-field__error" id={errorId}>
           {error}

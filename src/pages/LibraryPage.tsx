@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Plus, Search, SlidersHorizontal } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import LibraryBookCard from '../components/library/LibraryBookCard'
 import { EmptyState, Input, Select } from '../components/ui'
 import { useLibrary } from '../contexts/library-context'
@@ -9,8 +9,9 @@ import type { Book } from '../types/library'
 function LibraryPage() {
   const { books, loading, saveBook } = useLibrary()
   const { pathname } = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('search') ?? ''
   const favoritesOnly = pathname === '/sevimlilar'
-  const [search, setSearch] = useState('')
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState('recent')
   const [error, setError] = useState('')
@@ -70,7 +71,18 @@ function LibraryPage() {
           aria-label="Kitoblarni izlash"
           className="library-search-input"
           label="Qidirish"
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            const value = event.target.value
+            setSearchParams(
+              (current) => {
+                const next = new URLSearchParams(current)
+                if (value) next.set('search', value)
+                else next.delete('search')
+                return next
+              },
+              { replace: true },
+            )
+          }}
           placeholder="Asar, muallif yoki ISBN"
           value={search}
           leadingIcon={<Search size={16} />}

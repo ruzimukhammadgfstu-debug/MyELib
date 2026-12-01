@@ -1,40 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpenText,
   Layers3,
-  Palette,
   Plus,
-  Sparkles,
   X,
   ArrowUpRight,
+  Pencil,
 } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import BookCover from '../components/dashboard/BookCover'
-import {
-  ShelfOrnamentIllustration,
-  ShelfSpineEmblem,
-} from '../components/library/ShelfOrnaments'
+import BookImage from '../components/library/BookImage'
 import ShelfManagerModal from '../components/library/ShelfManagerModal'
-import {
-  defaultShelfCustomization,
-  shelfOrnaments,
-  shelfSlots,
-  shelfThemes,
-} from '../components/library/shelf-design'
-import type {
-  ShelfCustomization,
-  ShelfOrnamentKind,
-  ShelfSlot,
-  ShelfTheme,
-} from '../components/library/shelf-design'
 import { ProgressBar } from '../components/ui'
-import { useAuth } from '../contexts/auth-context'
 import { useLibrary } from '../contexts/library-context'
 import type { Book } from '../types/library'
+import { estimateBookDimensions } from '../utils/bookDimensions'
 
-const CUSTOMIZATION_STORAGE_PREFIX = 'elib:shelf-customization:'
+type ShelfBookSort = 'recent' | 'title' | 'author' | 'pages'
 
 interface ShelfOption {
   id: string
@@ -43,145 +27,16 @@ interface ShelfOption {
   books: Book[]
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isShelfTheme(value: unknown): value is ShelfTheme {
-  return shelfThemes.some((theme) => theme.id === value)
-}
-
-function isShelfOrnament(value: unknown): value is ShelfOrnamentKind {
-  return shelfOrnaments.some((ornament) => ornament.id === value)
-}
-
-function readShelfCustomizations(value: string | null): Record<string, ShelfCustomization> {
-  if (!value) return {}
-  const parsed: unknown = JSON.parse(value)
-  if (!isRecord(parsed)) throw new Error('Javon sozlamalari noto‘g‘ri formatda saqlangan.')
-
-  const customizations: Record<string, ShelfCustomization> = {}
-  for (const [shelfId, item] of Object.entries(parsed)) {
-    if (!isRecord(item) || !isShelfTheme(item.theme) || !isRecord(item.ornaments)) {
-      throw new Error('Javon sozlamalaridan birini o‘qib bo‘lmadi.')
-    }
-
-    const ornaments = {} as ShelfCustomization['ornaments']
-    for (const slot of shelfSlots) {
-      const kind = item.ornaments[slot.id] ?? null
-      if (kind !== null && !isShelfOrnament(kind)) {
-        throw new Error('Javon bezaklaridan birini o‘qib bo‘lmadi.')
-      }
-      ornaments[slot.id] = kind
-    }
-    customizations[shelfId] = { theme: item.theme, ornaments }
-  }
-  return customizations
-}
-
-function ShelfDecorationSlot({
-  customizerOpen,
-  kind,
-  onRemove,
-  onSelect,
-  selectedOrnament,
-  slot,
-}: {
-  customizerOpen: boolean
-  kind: ShelfOrnamentKind | null
-  onRemove: () => void
-  onSelect: () => void
-  selectedOrnament: ShelfOrnamentKind | null
-  slot: (typeof shelfSlots)[number]
-}) {
-  const ornamentName = shelfOrnaments.find((ornament) => ornament.id === kind)?.name
-
-  if (!kind) {
-    return (
-      <button
-        aria-label={
-          selectedOrnament
-            ? `${slot.name}ga ${shelfOrnaments.find((item) => item.id === selectedOrnament)?.name} joylashtirish`
-            : `${slot.name}, hozircha bo‘sh`
-        }
-        className={`bookshelf-decoration-slot bookshelf-decoration-slot--empty${customizerOpen ? ' bookshelf-decoration-slot--editable' : ''}`}
-        disabled={!customizerOpen || !selectedOrnament}
-        onClick={onSelect}
-        type="button"
-      >
-        <Plus aria-hidden="true" size={16} />
-        <span>{selectedOrnament && customizerOpen ? 'Joylashtirish' : 'Bo‘sh joy'}</span>
-      </button>
-    )
-  }
-
-  return (
-    <div className="bookshelf-decoration-slot bookshelf-decoration-slot--placed">
-      <div aria-label={ornamentName} className="bookshelf-decoration-slot__art" role="img">
-        <ShelfOrnamentIllustration kind={kind} />
-      </div>
-      <span className="bookshelf-decoration-slot__name">{ornamentName}</span>
-      {customizerOpen && (
-        <button
-          aria-label={`${ornamentName} bezagini olib tashlash`}
-          className="bookshelf-decoration-slot__remove"
-          onClick={onRemove}
-          type="button"
-        >
-          <X aria-hidden="true" size={12} />
-          Olib tashlash
-        </button>
-      )}
-    </div>
-  )
-}
-
 function BookshelfPage() {
-  const { user } = useAuth()
   const { books, loading, shelves } = useLibrary()
   const [searchParams, setSearchParams] = useSearchParams()
   const [selectedBookId, setSelectedBookId] = useState<string | null>(null)
-  const [customizations, setCustomizations] = useState<
-    Record<string, ShelfCustomization>
-  >({})
-  const [customizationsLoading, setCustomizationsLoading] = useState(true)
-  const [customizationError, setCustomizationError] = useState('')
-  const [customizerOpen, setCustomizerOpen] = useState(false)
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [bookQuery, setBookQuery] = useState('')
+  const [bookSort, setBookSort] = useState<ShelfBookSort>('recent')
   const [shelfManagerOpen, setShelfManagerOpen] = useState(false)
-  const [selectedOrnament, setSelectedOrnament] = useState<ShelfOrnamentKind | null>(null)
   const shelfScrollRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
-  const userId = user?.uid
-
-  useEffect(() => {
-    let active = true
-    void Promise.resolve().then(() => {
-      try {
-        const saved = userId
-          ? window.localStorage.getItem(`${CUSTOMIZATION_STORAGE_PREFIX}${userId}`)
-          : null
-        const next = readShelfCustomizations(saved)
-        if (active) {
-          setCustomizations(next)
-          setCustomizationError('')
-        }
-      } catch (error) {
-        if (active) {
-          setCustomizations({})
-          setCustomizationError(
-            error instanceof Error
-              ? `Javon bezaklari yuklanmadi: ${error.message}`
-              : 'Javon bezaklarini brauzer xotirasidan o‘qib bo‘lmadi.',
-          )
-        }
-      } finally {
-        if (active) setCustomizationsLoading(false)
-      }
-    })
-    return () => {
-      active = false
-    }
-  }, [userId])
 
   const shelfOptions: ShelfOption[] = [
     ...shelves.map((shelf) => ({
@@ -202,13 +57,26 @@ function BookshelfPage() {
     shelfOptions.find((shelf) => shelf.id === requestedShelfId) ??
     shelfOptions.find((shelf) => shelf.id === shelves[0]?.id) ??
     shelfOptions[shelfOptions.length - 1]
-  const currentCustomization =
-    customizations[activeShelf.id] ?? defaultShelfCustomization
-  const selectedBook = activeShelf.books.find((book) => book.id === selectedBookId) ?? null
+  const filteredBooks = activeShelf.books
+    .filter((book) => statusFilter === 'all' || book.status === statusFilter)
+    .filter((book) => {
+      const query = bookQuery.trim().toLocaleLowerCase()
+      return (
+        !query ||
+        book.title.toLocaleLowerCase().includes(query) ||
+        book.author.toLocaleLowerCase().includes(query)
+      )
+    })
+    .sort((left, right) => {
+      if (bookSort === 'title') return left.title.localeCompare(right.title, 'uz')
+      if (bookSort === 'author') return left.author.localeCompare(right.author, 'uz')
+      if (bookSort === 'pages') return right.totalPages - left.totalPages
+      return right.createdAt - left.createdAt
+    })
+  const selectedBook = filteredBooks.find((book) => book.id === selectedBookId) ?? null
 
   function chooseShelf(shelfId: string) {
     setSelectedBookId(null)
-    setSelectedOrnament(null)
     setSearchParams({ javon: shelfId }, { replace: true })
     shelfScrollRef.current?.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
   }
@@ -225,52 +93,7 @@ function BookshelfPage() {
     setSearchParams({ javon: fallbackShelfId }, { replace: true })
   }
 
-  function saveCustomization(nextCustomization: ShelfCustomization) {
-    const next = { ...customizations, [activeShelf.id]: nextCustomization }
-    setCustomizations(next)
-    try {
-      if (!userId) throw new Error('Javon sozlamalarini saqlash uchun tizimga kiring.')
-      window.localStorage.setItem(
-        `${CUSTOMIZATION_STORAGE_PREFIX}${userId}`,
-        JSON.stringify(next),
-      )
-      setCustomizationError('')
-    } catch (error) {
-      setCustomizationError(
-        error instanceof Error
-          ? `Javon sozlamalari saqlanmadi: ${error.message}`
-          : 'Javon sozlamalarini brauzer xotirasiga saqlab bo‘lmadi.',
-      )
-    }
-  }
-
-  function setShelfTheme(theme: ShelfTheme) {
-    saveCustomization({ ...currentCustomization, theme })
-  }
-
-  function placeOrRemoveOrnament(slot: ShelfSlot) {
-    const ornaments = { ...currentCustomization.ornaments }
-    ornaments[slot] = selectedOrnament
-    saveCustomization({ ...currentCustomization, ornaments })
-  }
-
-  function removeOrnament(slot: ShelfSlot) {
-    const ornaments = { ...currentCustomization.ornaments, [slot]: null }
-    saveCustomization({ ...currentCustomization, ornaments })
-  }
-
-  function chooseOrnament(kind: ShelfOrnamentKind) {
-    setSelectedOrnament((current) => (current === kind ? null : kind))
-    window.requestAnimationFrame(() => {
-      const shelfRow = shelfScrollRef.current
-      shelfRow?.scrollTo({
-        left: shelfRow.scrollWidth,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      })
-    })
-  }
-
-  if (loading || customizationsLoading) {
+  if (loading) {
     return <div className="library-loading">Javon ochilmoqda…</div>
   }
 
@@ -285,16 +108,6 @@ function BookshelfPage() {
           </p>
         </div>
         <div className="bookshelf-page__actions">
-          <button
-            aria-controls="bookshelf-customizer"
-            aria-expanded={customizerOpen}
-            className="bookshelf-customizer-toggle"
-            onClick={() => setCustomizerOpen((open) => !open)}
-            type="button"
-          >
-            <Palette aria-hidden="true" size={15} />
-            Javon dizayni
-          </button>
           <Link className="library-primary-link" to="/kitob-qoshish">
             <Plus size={16} /> Kitob qo‘shish
           </Link>
@@ -325,89 +138,56 @@ function BookshelfPage() {
         </button>
       </div>
 
-      {customizerOpen && (
-        <section
-          aria-label="Javon materiali va yodgorliklarini tanlash"
-          className="bookshelf-customizer"
-          id="bookshelf-customizer"
-        >
-          <div className="bookshelf-customizer__heading">
-            <div>
-              <p className="library-eyebrow">SHAXSIY MUHIT</p>
-              <h2>Javoningizni bezang</h2>
-            </div>
-            <button
-              aria-label="Bezaklar panelini yopish"
-              className="bookshelf-customizer__close"
-              onClick={() => {
-                setCustomizerOpen(false)
-                setSelectedOrnament(null)
+      <section className="bookshelf-tools" aria-label="Javon ko‘rinishini boshqarish">
+        <div className="bookshelf-tools__filters">
+          <label>
+            <span>Kitoblarni izlash</span>
+            <input
+              onChange={(event) => {
+                setBookQuery(event.target.value)
+                setSelectedBookId(null)
               }}
-              type="button"
+              placeholder="Nom yoki muallif"
+              type="search"
+              value={bookQuery}
+            />
+          </label>
+          <label>
+            <span>Mutolaa holati</span>
+            <select
+              onChange={(event) => {
+                setStatusFilter(event.target.value)
+                setSelectedBookId(null)
+              }}
+              value={statusFilter}
             >
-              <X size={15} />
-            </button>
-          </div>
-
-          <div aria-label="Javon materiali" className="bookshelf-theme-picker" role="group">
-            {shelfThemes.map((theme) => (
-              <button
-                aria-pressed={currentCustomization.theme === theme.id}
-                className={`bookshelf-theme-choice bookshelf-theme-choice--${theme.id}`}
-                key={theme.id}
-                onClick={() => setShelfTheme(theme.id)}
-                type="button"
-              >
-                <span aria-hidden="true" className="bookshelf-theme-choice__swatch" />
-                <span>
-                  <strong>{theme.name}</strong>
-                  <small>{theme.description}</small>
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="bookshelf-ornament-picker">
-            <div>
-              <h3>Javon yodgorliklari</h3>
-              <p>Avval bezakni tanlang, so‘ng javon oxiridagi bo‘sh joyga joylang.</p>
-            </div>
-            <div aria-label="Yodgorlikni tanlang" className="bookshelf-ornament-picker__items" role="group">
-              {shelfOrnaments.map((ornament) => (
-                <button
-                  aria-pressed={selectedOrnament === ornament.id}
-                  className="bookshelf-ornament-choice"
-                  key={ornament.id}
-                  onClick={() => chooseOrnament(ornament.id)}
-                  type="button"
-                >
-                  <span className="bookshelf-ornament-choice__art">
-                    <ShelfOrnamentIllustration kind={ornament.id} />
-                  </span>
-                  <span>{ornament.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          {customizationError && (
-            <p className="library-form-error" role="alert">{customizationError}</p>
-          )}
-        </section>
-      )}
+              <option value="all">Barchasi</option>
+              <option value="unread">O‘qilmagan</option>
+              <option value="reading">O‘qilmoqda</option>
+              <option value="read">O‘qilgan</option>
+            </select>
+          </label>
+          <label>
+            <span>Saralash</span>
+            <select
+              onChange={(event) => setBookSort(event.target.value as ShelfBookSort)}
+              value={bookSort}
+            >
+              <option value="recent">Yaqinda qo‘shilgan</option>
+              <option value="title">Asar nomi</option>
+              <option value="author">Muallif</option>
+              <option value="pages">Sahifalar soni</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
       <div className={`bookshelf-stage-layout${selectedBook ? ' bookshelf-stage-layout--selected' : ''}`}>
         <motion.div className="bookshelf-stage" layout>
           <section
             aria-label={`${activeShelf.name} javoni`}
-            className={`bookshelf-room bookshelf-room--${currentCustomization.theme}`}
+            className="bookshelf-room"
           >
-            <div aria-hidden="true" className="bookshelf-room__light" />
-            <div className="bookshelf-room__top-ornament">
-              <Sparkles aria-hidden="true" size={14} />
-              <span>HAR BIR KITOB — YANGI OLAM</span>
-              <Sparkles aria-hidden="true" size={14} />
-            </div>
-
             {activeShelf.books.length === 0 && (
               <div className="bookshelf-empty">
                 <h2>{books.length ? 'Bu javon hozircha bo‘sh' : 'Bu javon hali yangi'}</h2>
@@ -422,6 +202,11 @@ function BookshelfPage() {
                 </Link>
               </div>
             )}
+            {activeShelf.books.length > 0 && filteredBooks.length === 0 && (
+              <p className="bookshelf-filter-empty">
+                Tanlangan qidiruv yoki filtrga mos kitob topilmadi.
+              </p>
+            )}
 
             <motion.section
               animate={{ opacity: 1, y: 0 }}
@@ -433,13 +218,19 @@ function BookshelfPage() {
             >
               <div className="bookshelf-unit__label">
                 <span>{activeShelf.name}</span>
-                <span>{activeShelf.books.length} ta asar</span>
+                <span>
+                  {filteredBooks.length}/{activeShelf.books.length} ta asar
+                </span>
               </div>
               <div className="bookshelf-row">
                 <div className="bookshelf-row__books" ref={shelfScrollRef}>
-                  {activeShelf.books.map((book, bookIndex) => {
-                    const height = Math.max(156, Math.min(228, 158 + book.totalPages * 0.1))
-                    const width = Math.max(43, Math.min(79, 37 + book.totalPages * 0.035))
+                  {filteredBooks.map((book, bookIndex) => {
+                    const estimatedDimensions = estimateBookDimensions(
+                      book.pages ?? book.totalPages,
+                      book.id,
+                    )
+                    const height = book.spineHeight ?? estimatedDimensions.height
+                    const width = book.spineWidth ?? estimatedDimensions.width
                     const progress = book.totalPages
                       ? Math.min(100, Math.round((book.currentPage / book.totalPages) * 100))
                       : 0
@@ -488,30 +279,30 @@ function BookshelfPage() {
                         }
                         whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                       >
-                        {book.coverUrl && (
-                          <img alt="" className="bookshelf-book__image" src={book.coverUrl} />
+                        {(book.spineCoverUrl || book.coverUrl) && (
+                          <BookImage
+                            alt=""
+                            className="bookshelf-book__image"
+                            src={book.spineCoverUrl || book.coverUrl}
+                          />
                         )}
                         <span className="bookshelf-book__spine" />
-                        <ShelfSpineEmblem />
                         <span className="bookshelf-book__title">{book.title}</span>
                         <span className="bookshelf-book__author">{book.author}</span>
                         <span aria-hidden="true" className="bookshelf-book__pages" />
+                        <span
+                          aria-label="Mutolaa jarayoni"
+                          aria-valuemax={100}
+                          aria-valuemin={0}
+                          aria-valuenow={progress}
+                          className="bookshelf-book__progress"
+                          role="progressbar"
+                        >
+                          <span aria-hidden="true" style={{ width: `${progress}%` }} />
+                        </span>
                       </motion.button>
                     )
                   })}
-                  <div aria-label="Javon bezaklari" className="bookshelf-decoration-spots">
-                    {shelfSlots.map((slot) => (
-                      <ShelfDecorationSlot
-                        customizerOpen={customizerOpen}
-                        key={slot.id}
-                        kind={currentCustomization.ornaments[slot.id]}
-                        onRemove={() => removeOrnament(slot.id)}
-                        onSelect={() => placeOrRemoveOrnament(slot.id)}
-                        selectedOrnament={selectedOrnament}
-                        slot={slot}
-                      />
-                    ))}
-                  </div>
                 </div>
                 <div aria-hidden="true" className="bookshelf-plaque">
                   {activeShelf.plaque}
@@ -584,6 +375,12 @@ function BookshelfPage() {
               </Link>
               <Link className="bookshelf-preview__details" to={`/kitob/${selectedBook.id}`}>
                 Kitob tafsilotlari <ArrowRight aria-hidden="true" size={14} />
+              </Link>
+              <Link
+                className="bookshelf-preview__edit"
+                to={`/kitob/${selectedBook.id}/tahrirlash`}
+              >
+                <Pencil aria-hidden="true" size={13} /> Kitobni tahrirlash
               </Link>
             </motion.aside>
           )}

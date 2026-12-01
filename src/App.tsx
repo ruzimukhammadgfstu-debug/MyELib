@@ -18,8 +18,6 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const ReadingTrackerPage = lazy(() => import('./pages/ReadingTrackerPage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
 const StatisticsPage = lazy(() => import('./pages/StatisticsPage'))
-const SouvenirCollection = lazy(() => import('./SouvenirCollection'))
-
 function PageLoading() {
   return (
     <main className="app-loading" role="status">
@@ -101,7 +99,6 @@ function AppRoutes() {
           <Route element={<StatisticsPage />} path="/statistika" />
           <Route element={<SettingsPage />} path="/sozlamalar" />
           <Route element={<ProfilePage />} path="/profil" />
-          <Route element={<SouvenirCollection />} path="/suvenirlar" />
         </Route>
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>

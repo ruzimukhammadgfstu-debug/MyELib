@@ -1,8 +1,9 @@
 import type { BookAttachmentType } from '../types/library'
 
 const DATABASE_NAME = 'elib-local-files'
-const DATABASE_VERSION = 1
+const DATABASE_VERSION = 2
 const STORE_NAME = 'bookAttachments'
+const IMAGE_STORE_NAME = 'bookImages'
 let databasePromise: Promise<IDBDatabase> | undefined
 
 export interface StoredBookAttachment {
@@ -28,6 +29,9 @@ function openDatabase(): Promise<IDBDatabase> {
       request.onupgradeneeded = () => {
         if (!request.result.objectStoreNames.contains(STORE_NAME)) {
           request.result.createObjectStore(STORE_NAME, { keyPath: 'id' })
+        }
+        if (!request.result.objectStoreNames.contains(IMAGE_STORE_NAME)) {
+          request.result.createObjectStore(IMAGE_STORE_NAME, { keyPath: 'id' })
         }
       }
       request.onsuccess = () => {
